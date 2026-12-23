@@ -216,6 +216,8 @@ export function createScreens(root, { settings, hud, showcase, sfx = () => {}, e
       }, label);
 
       const aiColor = () => (side === 'b' ? 'w' : 'b');
+      // ladder portraits wear the team you picked (Random shows Mustard)
+      const pickColor = () => (side === 'b' ? 'b' : 'w');
       const rung = (ai, i) => {
         const lvl = i + 1;
         return h('button', {
@@ -223,7 +225,7 @@ export function createScreens(root, { settings, hud, showcase, sfx = () => {}, e
           onclick: () => { level = lvl; sfx('select'); draw(`[data-level="${lvl}"]`); },
         },
         h('span', { class: 'rung-portrait', 'data-ptype': AI_PORTRAITS[lvl], 'aria-hidden': 'true' },
-          h('span', { class: 'rung-portrait-cut' }, pimg(AI_PORTRAITS[lvl], aiColor()))),
+          h('span', { class: 'rung-portrait-cut' }, pimg(AI_PORTRAITS[lvl], pickColor()))),
         h('b', { class: 'rung-name' }, ai.name),
         h('span', { class: 'spice', role: 'img', 'aria-label': `${COPY.setup.spice}: ${lvl} of 5` },
           [1, 2, 3, 4, 5].map((k) => h('i', { class: k <= lvl ? 'hot' : '' }, '🌶'))),
