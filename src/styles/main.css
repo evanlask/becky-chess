@@ -1,0 +1,80 @@
+@import './fonts.css';
+
+:root {
+  --mustard: #f2b705;
+  --mustard-deep: #d99a00;
+  --ketchup: #d7261e;
+  --ketchup-deep: #a8150f;
+  --relish: #8fd14f;
+  --bun: #e9a65b;
+  --bun-light: #f6d6a3;
+  --cream: #fff6e5;
+  --ink: #3b2414;
+  --teal: #4fb3a9;
+  --font-ui: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --font-display: 'Luckiest Guy', 'Fredoka', system-ui, sans-serif;
+  --font-script: 'Pacifico', 'Fredoka', cursive;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #f3dcb4;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { position: fixed; inset: 0; }
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+#ui { position: absolute; inset: 0; pointer-events: none; }
+/* children opt in to pointer events individually (the HUD grid and layers stay click-through) */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* fatal / recovery overlay (no WebGL2, context lost) */
+.fatal {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #fff6e5 0%, #f6d9a8 70%, #e9b97a 100%);
+  font-family: var(--font-ui); color: var(--ink); text-align: center; padding: 24px;
+}
+.fatal.soft { background: rgba(255, 246, 229, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fatal .fatal-card {
+  max-width: 420px; background: var(--cream); border: 3px solid var(--ink); border-radius: 18px;
+  padding: 22px 26px; box-shadow: 0 6px 0 var(--ink);
+}
+.fatal h1 { font-family: var(--font-display); font-weight: 400; font-size: 34px; margin: 0 0 8px; color: var(--ketchup); letter-spacing: 1px; }
+.fatal p { margin: 0; font-size: 17px; line-height: 1.4; }
+.fatal .fatal-dog { font-size: 44px; display: inline-block; animation: fatal-spin 1.4s ease-in-out infinite; }
+@keyframes fatal-spin { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .fatal .fatal-dog { animation: none; } }
+
+/* reduced motion: the Condiments setting (html[data-motion="reduced"]) or, unless it says Off, the
+   device setting. Springs, slides and loops settle at once; pops keep their own gentle fade (hud.css). */
+html[data-motion="reduced"] :not(.pop), html[data-motion="reduced"] ::before, html[data-motion="reduced"] ::after {
+  animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) :not(.pop), html:not([data-motion]) ::before, html:not([data-motion]) ::after {
+    animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+}

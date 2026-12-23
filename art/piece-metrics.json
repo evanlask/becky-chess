@@ -1,0 +1,12 @@
+{
+  "artScale": 1.22,
+  "_doc": "Per-type DESIGN metrics in board units (square = 1). Blender scripts author at these sizes; PieceBuilder multiplies everything by artScale at export, so the runtime metrics (src/pieces/PieceAsset.js) are design x artScale. Shared by Blender piece scripts (scale and eye placement targets) and the runtime (framing, hit boxes, FX). Tuned during the Phase 1 art spike, then frozen.",
+  "P": { "height": 0.72, "baseRadius": 0.19, "eyeY": 0.53, "hitRadius": 0.22, "bodyRadius": 0.13, "name": "Pig in a Blanket" },
+  "N": { "height": 0.90, "baseRadius": 0.24, "eyeY": 0.72, "hitRadius": 0.30, "bodyRadius": 0.21, "name": "Sir Wiener Dog" },
+  "R": { "height": 0.95, "baseRadius": 0.23, "eyeY": 0.60, "hitRadius": 0.26, "bodyRadius": 0.19, "name": "Castle Squeezy" },
+  "B": { "height": 1.20, "baseRadius": 0.23, "eyeY": 0.80, "hitRadius": 0.26, "bodyRadius": 0.14, "name": "Bishop Bratwurst" },
+  "Q": { "height": 1.30, "baseRadius": 0.24, "eyeY": 0.92, "hitRadius": 0.28, "bodyRadius": 0.17, "name": "Queen Chicago Dog" },
+  "K": { "height": 1.42, "baseRadius": 0.25, "eyeY": 1.02, "hitRadius": 0.29, "bodyRadius": 0.21, "name": "King Frank the Foot-Long" },
+  "C": { "height": 0.95, "baseRadius": 0.22, "eyeY": 0.66, "hitRadius": 0.26, "bodyRadius": 0.12, "name": "Corn Dog" },
+  "D": { "height": 0.32, "baseRadius": 0.00, "eyeY": 0.00, "hitRadius": 0.00, "bodyRadius": 0.00, "name": "Raindog" }
+}

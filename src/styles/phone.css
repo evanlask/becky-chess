@@ -1,0 +1,437 @@
+/* Phones, tablets and touch. Loaded after hud.css and screens.css; everything here is scoped to
+   html[data-layout="phone"] (any portrait window narrower than the desktop table),
+   html[data-layout="short"] (landscape phones) or html[data-input="touch"] (fingers only), so the
+   wide and compact desktop layouts render exactly as before. main.js sets both attributes. */
+:root {
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+  --tap: 44px;
+}
+
+/* new HUD parts the desktop never shows */
+.act-ico, .act-short, .phone-only { display: none; }
+
+/* ======================================================================= page behaviour */
+/* no page zoom, double-tap zoom, rubber-banding, text selection or long-press callouts; scrolling
+   panels opt back in to vertical panning */
+html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-input="touch"], html[data-input="touch"] body,
+html[data-layout="phone"], html[data-layout="phone"] body,
+html[data-layout="short"], html[data-layout="short"] body { touch-action: none; }
+html[data-input="touch"] #ui, html[data-layout="phone"] #ui, html[data-layout="short"] #ui {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+#ui input[type="text"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+html[data-input="touch"] img, html[data-layout="phone"] img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+html[data-input="touch"] button, html[data-layout="phone"] button, html[data-layout="short"] button { touch-action: manipulation; }
+html[data-input="touch"] :is(.card, .rules-scroll, .receipt-scroll, .meet-info, .dialog, .title-panel),
+html[data-layout="phone"] :is(.card, .rules-scroll, .receipt-scroll, .meet-info, .dialog, .title-panel),
+html[data-layout="short"] :is(.card, .rules-scroll, .receipt-scroll, .meet-info, .dialog, .title-panel) {
+  touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+html[data-layout="phone"] .meet-tabs, html[data-layout="short"] .meet-tabs { touch-action: pan-x pan-y; }
+.meet-stage { touch-action: none; }
+
+/* fingers only: no sticky hover states, no keyboard hints, no trackpad-only settings */
+html[data-input="touch"] .key-hint,
+html[data-input="touch"] [data-row="swipeOrbit"],
+html[data-input="touch"] [data-row="invertOrbit"] { display: none; }
+html[data-input="touch"] .menu-btn:hover { background: #fffaf0; transform: none; }
+html[data-input="touch"] .menu-btn.primary:hover { background: var(--mustard); }
+html[data-input="touch"] .act:hover:not(:disabled) { background: var(--bun-light); }
+html[data-input="touch"] .act.primary:hover:not(:disabled) { background: var(--mustard); }
+html[data-input="touch"] .act.warn:hover:not(:disabled) { background: #ffd2c4; }
+html[data-input="touch"] .rung:hover:not(.on) { background: linear-gradient(#fffdf7, #fff4dc); transform: none; box-shadow: 0 3px 0 rgba(59, 36, 20, 0.4), inset 0 -3px 0 rgba(233, 166, 91, 0.18); }
+html[data-input="touch"] .rung:hover .rung-portrait .portrait { transform: none; }
+html[data-input="touch"] .rung.on .rung-portrait .portrait { transform: translateY(-2px) scale(1.04); }
+html[data-input="touch"] .meet-tab:hover:not(.on) { background: none; }
+html[data-input="touch"] .menu-btn:active, html[data-input="touch"] .act:active:not(:disabled) { transform: translateY(2px); }
+
+/* ======================================================================= finger-sized targets */
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .chip-btn { width: var(--tap); height: var(--tap); }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .act { min-height: var(--tap); }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .link-btn { min-height: var(--tap); padding: 10px 14px; font-size: 15px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .card-close { width: var(--tap); height: var(--tap); }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .tab { min-height: var(--tap); padding: 8px 18px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .seg button { min-height: var(--tap); font-size: 14px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .seg { padding: 2px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .set-row { min-height: 48px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .set-toggle { cursor: pointer; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .team-btn { min-height: var(--tap); }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .side { min-height: var(--tap); }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .name-in { min-height: var(--tap); font-size: 16px; }
+/* range sliders: a 44 px tall input around a 12 px track */
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"] {
+  height: var(--tap); border: 0; background: none; border-radius: 0;
+}
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 14px; border-radius: 999px; border: 2px solid var(--ink);
+  background: linear-gradient(90deg, var(--ketchup) 0 var(--p, 50%), #f6e7cf var(--p, 50%) 100%);
+}
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -9px; }
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"]::-moz-range-track {
+  height: 10px; border-radius: 999px; border: 2px solid var(--ink);
+  background: linear-gradient(90deg, var(--ketchup) 0 var(--p, 50%), #f6e7cf var(--p, 50%) 100%);
+}
+:is(html[data-input="touch"], html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--mustard); border: 2.5px solid var(--ink); }
+
+/* ======================================================================= phone (portrait) HUD */
+/* rows: brand + chips / status / far team / board / near team / action bar */
+html[data-layout="phone"] .hud {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand chips" "status status" "ptop ptop" "slot slot" "pbot pbot" "actions actions";
+  gap: 6px 8px;
+  padding: calc(var(--sa-t) + 8px) calc(var(--sa-r) + 10px) calc(var(--sa-b) + 10px) calc(var(--sa-l) + 10px);
+  justify-items: stretch;
+}
+html[data-layout="phone"] .hud-top, html[data-layout="phone"] .rail { display: contents; }
+html[data-layout="phone"] .brand { grid-area: brand; align-self: center; min-width: 0; }
+html[data-layout="phone"] .logo { font-size: clamp(22px, 6.6vw, 30px); white-space: nowrap; }
+html[data-layout="phone"] .tagline { font-size: 14px; white-space: nowrap; }
+html[data-layout="phone"] .top-actions { grid-area: chips; align-self: center; gap: 7px; }
+html[data-layout="phone"] .status {
+  grid-area: status; max-width: none; width: 100%; margin: 0;
+  font-size: 15px; line-height: 1.2; padding: 6px 14px; min-height: 40px;
+  white-space: normal; display: flex; align-items: center; justify-content: center;
+}
+html[data-layout="phone"] .status-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-layout="phone"] #board-slot { grid-area: slot; }
+/* the drawer chips: bags are always on show here, the receipt slides in */
+html[data-layout="phone"] .compact-only[data-drawer="receipt"] { display: inline-block; }
+
+/* team plates become strips: chip, name, the bag, the score */
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 8px;
+  padding: 5px 10px 5px 7px; border-radius: 16px; min-height: 48px; align-content: center;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate-head { display: contents; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate-head > div:nth-child(2) { grid-column: 2; grid-row: 1; min-width: 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .team-chip { width: 26px; height: 26px; grid-row: 1 / span 2; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate-team, :is(html[data-layout="phone"], html[data-layout="short"]) .bag-title { display: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .thinking-dots { grid-column: 3; grid-row: 1; margin: 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .bag {
+  grid-column: 2; grid-row: 2; min-height: 0; margin: 0; padding: 0; border: 0; background: none;
+  flex-wrap: nowrap; overflow: hidden; font-size: 17px; line-height: 1;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .bag:empty { display: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) img.piece-icon.bag-piece { width: 20px; height: 24px; margin: 0 -3px 0 0; flex: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .bag-diff { grid-column: 3; grid-row: 2; margin: 0; min-height: 0; font-size: 14px; white-space: nowrap; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate.thinking .bag-diff { display: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .plate.active { transform: none; }
+html[data-layout="phone"] .hud[data-bottom="w"] .plate-w, html[data-layout="phone"] .hud:not([data-bottom]) .plate-w, html[data-layout="phone"] .hud[data-bottom="b"] .plate-b { grid-area: pbot; }
+html[data-layout="phone"] .hud[data-bottom="w"] .plate-b, html[data-layout="phone"] .hud:not([data-bottom]) .plate-b, html[data-layout="phone"] .hud[data-bottom="b"] .plate-w { grid-area: ptop; }
+
+/* the action bar: five icon buttons, the rest behind "More" */
+html[data-layout="phone"] .actions {
+  grid-area: actions; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .act {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 5px 2px 6px; min-height: 54px; border-radius: 16px; font-size: 14px;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .act-ico { display: block; font-size: 20px; line-height: 1; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .act-short { display: block; white-space: nowrap; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .act-full { display: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions [data-act="draw"],
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions [data-act="resign"],
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions [data-act="newGame"] { display: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .phone-only { display: flex; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .actions .act-more { background: var(--mustard); }
+
+/* the receipt drawer slides in from the right, between the status line and the action bar */
+:is(html[data-layout="phone"], html[data-layout="short"]) .receipt {
+  position: fixed; z-index: 3; flex: none; font-size: 14px;
+  right: calc(var(--sa-r) + 10px); width: min(320px, calc(100vw - 40px));
+  transform: translateX(calc(100% + 30px)); transition: transform 0.25s cubic-bezier(0.2, 1.1, 0.4, 1), visibility 0s 0.25s;
+  box-shadow: 0 6px 0 rgba(59, 36, 20, 0.3), -8px 0 30px rgba(59, 36, 20, 0.18);
+  /* closed, it is out of the Tab order and the screen reader's reach once it has slid away */
+  visibility: hidden;
+}
+/* top: under the status pill at its tallest (two lines end 110 px down), with the grid's 6 px gap */
+html[data-layout="phone"] .receipt { top: calc(var(--sa-t) + 116px); bottom: calc(var(--sa-b) + 136px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .receipt.drawer-open { transform: none; visibility: visible; transition: transform 0.25s cubic-bezier(0.2, 1.1, 0.4, 1), visibility 0s; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .receipt-head b { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .mv-price { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .receipt-rows li { grid-template-columns: 38px 1fr 1fr auto; padding: 2px 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rail-left { animation: none; }
+
+/* tablets held upright: the same stack, at a comfortable reading width */
+@media (min-width: 640px) {
+  html[data-layout="phone"] .hud { grid-template-columns: minmax(0, 1fr) auto; padding-left: max(calc(var(--sa-l) + 10px), calc(50vw - 340px)); padding-right: max(calc(var(--sa-r) + 10px), calc(50vw - 340px)); }
+  html[data-layout="phone"] #board-slot { margin: 0 calc(340px - 50vw); }
+  html[data-layout="phone"] .status { font-size: 16px; }
+  html[data-layout="phone"] .plate-name { font-size: 18px; }
+  html[data-layout="phone"] .actions .act { min-height: 60px; font-size: 15px; }
+}
+
+/* toasts sit above the action bar */
+html[data-layout="phone"] .toast-layer { padding: 0 16px calc(var(--sa-b) + 150px); }
+html[data-layout="short"] .toast-layer { padding: 0 16px calc(var(--sa-b) + 16px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .toast { font-size: 15px; text-align: center; max-width: 100%; }
+
+/* pops scale with the window */
+:is(html[data-layout="phone"], html[data-layout="short"]) .pop { font-size: clamp(28px, 8.4vw, 40px); -webkit-text-stroke-width: 2.5px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .pop-special { font-size: clamp(30px, 9vw, 44px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .pop-mate { font-size: clamp(36px, 11vw, 56px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .pop-poke { font-size: 18px; -webkit-text-stroke: 0; }
+
+/* ======================================================================= short (landscape phone) HUD */
+/* left rail: status + both plates; right rail: chips + actions; the board takes the middle */
+html[data-layout="short"] .hud {
+  grid-template-columns: clamp(170px, 25vw, 236px) minmax(0, 1fr) clamp(170px, 25vw, 236px);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "status slot chips" "ptop slot actions" "pbot slot actions" ". slot actions";
+  gap: 6px 10px;
+  padding: calc(var(--sa-t) + 8px) calc(var(--sa-r) + 10px) calc(var(--sa-b) + 8px) calc(var(--sa-l) + 10px);
+}
+html[data-layout="short"] .hud-top, html[data-layout="short"] .rail { display: contents; }
+html[data-layout="short"] .brand { display: none; }
+html[data-layout="short"] .status {
+  grid-area: status; max-width: none; margin: 0; border-radius: 18px;
+  font-size: 14px; line-height: 1.2; padding: 7px 10px; white-space: normal; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+}
+html[data-layout="short"] .status-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-layout="short"] .top-actions { grid-area: chips; flex-wrap: wrap; justify-content: flex-end; gap: 6px; align-self: start; }
+html[data-layout="short"] .compact-only[data-drawer="receipt"] { display: inline-block; }
+html[data-layout="short"] #board-slot { grid-area: slot; }
+html[data-layout="short"] .hud[data-bottom="w"] .plate-b, html[data-layout="short"] .hud:not([data-bottom]) .plate-b, html[data-layout="short"] .hud[data-bottom="b"] .plate-w { grid-area: ptop; }
+html[data-layout="short"] .hud[data-bottom="w"] .plate-w, html[data-layout="short"] .hud:not([data-bottom]) .plate-w, html[data-layout="short"] .hud[data-bottom="b"] .plate-b { grid-area: pbot; }
+html[data-layout="short"] .actions {
+  grid-area: actions; align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+html[data-layout="short"] .actions .act { min-height: 50px; }
+html[data-layout="short"] .actions .act-more { grid-column: 1 / -1; flex-direction: row; gap: 8px; }
+/* top: under the first rail row at its tallest (the chips wrapped to two rows end 102 px down; the status
+   pill, clamped to three lines in its own column, ends sooner), with the grid's 6 px gap */
+html[data-layout="short"] .receipt { top: calc(var(--sa-t) + 108px); bottom: calc(var(--sa-b) + 10px); width: min(300px, 42vw); }
+
+/* ======================================================================= dialogs */
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog-backdrop { padding: calc(var(--sa-t) + 12px) calc(var(--sa-r) + 12px) calc(var(--sa-b) + 12px) calc(var(--sa-l) + 12px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog {
+  min-width: 0; width: min(100%, 440px); max-height: 100%; padding: 18px 16px 14px; border-radius: 24px;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog h2 { font-size: clamp(22px, 6.6vw, 28px); line-height: 1.1; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog p { font-size: 15px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog-buttons { gap: 8px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .dialog-buttons .act { flex: 1 1 130px; min-width: 0; min-height: 48px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .over-title { font-size: clamp(34px, 11vw, 46px); line-height: 1.05; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .promo-grid { gap: 8px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .promo-choice { padding: 8px 2px; min-width: 0; font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) img.piece-icon.promo-glyph { width: 100%; max-width: 64px; height: 64px; }
+html[data-layout="short"] .dialog { max-height: calc(var(--vvh, 100dvh) - 24px); }
+/* the More sheet rises from the bottom edge */
+html[data-layout="phone"] .dialog-backdrop.bd-sheet { place-items: end center; }
+html[data-layout="phone"] .dialog.sheet { border-radius: 26px 26px 20px 20px; transform: translateY(40px); }
+html[data-layout="phone"] .dialog-backdrop.open .dialog.sheet { transform: none; }
+.sheet-grid { display: grid; gap: 8px; margin-top: 4px; }
+.sheet-act { display: flex; align-items: center; gap: 12px; padding: 10px 16px; font-size: 16px; min-height: 52px; text-align: left; }
+.sheet-act .act-ico { display: inline-block; font-size: 22px; width: 28px; text-align: center; }
+
+/* ======================================================================= title */
+/* the HUD steps aside on the title (beats the display: contents above) */
+html[data-screen="title"]:is([data-layout="phone"], [data-layout="short"]) :is(.hud-top, .rail, .hud-top > *, .rail > *) { display: none; }
+html[data-layout="phone"][data-screen="title"] .hud {
+  grid-template-columns: 1fr; grid-template-rows: 1fr; grid-template-areas: "slot";
+  padding: calc(var(--sa-t) + 23vh) 6px calc(var(--sa-b) + 33vh);
+}
+/* a var() line can't fall back on its own: an engine without dvh would drop it at computed time */
+@supports (height: 1dvh) {
+  html[data-layout="phone"][data-screen="title"] .hud { padding: calc(var(--sa-t) + 23dvh) 6px calc(var(--sa-b) + 33dvh); }
+}
+html[data-layout="short"][data-screen="title"] .hud {
+  grid-template-columns: 1fr minmax(0, 1.1fr); grid-template-rows: 1fr; grid-template-areas: "menu slot";
+  padding: 8px calc(var(--sa-r) + 8px) 8px 0;
+}
+html[data-layout="phone"] .title-screen { justify-content: center; align-items: stretch; }
+html[data-layout="phone"] .title-panel {
+  width: 100%; height: 100%; max-width: none; max-height: none; overflow-y: auto; overflow-x: hidden;
+  border: 0; border-radius: 0; box-shadow: none;
+  justify-content: flex-start; gap: 12px;
+  padding: calc(var(--sa-t) + 18px) calc(var(--sa-r) + 18px) calc(var(--sa-b) + 14px) calc(var(--sa-l) + 18px);
+  background: linear-gradient(180deg, rgba(255, 246, 229, 0.94) 0, rgba(255, 246, 229, 0.78) 16%, rgba(255, 246, 229, 0) 30%, rgba(255, 246, 229, 0) 52%, rgba(255, 246, 229, 0.82) 66%, rgba(255, 246, 229, 0.95) 100%);
+  transform: translateY(-16px);
+}
+html[data-layout="phone"] .title-screen.open .title-panel { transform: none; }
+html[data-layout="phone"] .title-screen.closing .title-panel { transform: translateY(-30px); }
+html[data-layout="phone"] .title-logo { margin-bottom: auto; }
+html[data-layout="phone"] .title-stand { font-size: 17px; margin: 34px 0 12px; }
+html[data-layout="phone"] .title-word { font-size: clamp(50px, 16vw, 92px); -webkit-text-stroke-width: 2.5px; }
+html[data-layout="phone"] .title-tag { font-size: 20px; margin-top: 12px; }
+html[data-layout="phone"] .title-menu { gap: 8px; max-width: 420px; }
+html[data-layout="phone"] .menu-btn { min-height: 48px; padding: 8px 16px; font-size: 18px; }
+html[data-layout="phone"] .menu-btn.primary { font-size: 19px; }
+html[data-layout="phone"] .fire-btn { font-size: clamp(22px, 7vw, 30px); padding: 14px 24px 12px; margin-bottom: 6vh; margin-bottom: 6dvh; }
+html[data-layout="phone"] .title-loading { margin-bottom: 8vh; margin-bottom: 8dvh; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .title-mute { top: calc(var(--sa-t) + 10px); right: calc(var(--sa-r) + 10px); }
+@media (max-height: 700px) {
+  html[data-layout="phone"] .title-stand { display: none; }
+  html[data-layout="phone"] .title-word { font-size: clamp(44px, 13.5vw, 70px); }
+  html[data-layout="phone"] .title-tag { margin-top: 8px; font-size: 18px; }
+  html[data-layout="phone"] .title-panel { gap: 8px; padding-top: calc(var(--sa-t) + 14px); }
+  html[data-layout="phone"] .title-menu { gap: 6px; }
+  html[data-layout="phone"] .menu-btn { min-height: 46px; padding: 6px 14px; font-size: 17px; }
+}
+/* landscape phone: a menu column on the left, the kitchen on the right */
+html[data-layout="short"] .title-screen { justify-content: flex-start; align-items: stretch; }
+html[data-layout="short"] .title-panel {
+  width: min(64vw, 520px); height: 100%; max-height: none; overflow-y: auto;
+  border: 0; border-radius: 0; box-shadow: none; justify-content: flex-start; justify-content: safe center; gap: 10px;
+  padding: calc(var(--sa-t) + 12px) 22px calc(var(--sa-b) + 12px) calc(var(--sa-l) + 18px);
+  background: linear-gradient(90deg, rgba(255, 246, 229, 0.97) 0 78%, rgba(255, 246, 229, 0) 100%);
+}
+html[data-layout="short"] .title-stand { display: none; }
+html[data-layout="short"] .title-word { font-size: clamp(38px, 9vh, 52px); flex-direction: row; gap: 0.25em; -webkit-text-stroke-width: 2px; text-shadow: 0 4px 0 var(--mustard), 0 6px 0 var(--ink); }
+html[data-layout="short"] .title-word .w2 { margin-left: 0; text-shadow: 0 4px 0 var(--ketchup), 0 6px 0 var(--ink); }
+html[data-layout="short"] .title-tag { margin-top: 8px; font-size: 17px; padding-top: 3px; padding-bottom: 5px; }
+html[data-layout="short"] .title-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: none; }
+html[data-layout="short"] .menu-btn { min-height: 46px; padding: 5px 10px; font-size: 15px; line-height: 1.15; gap: 8px; border-radius: 15px; }
+html[data-layout="short"] .menu-btn .menu-icon { width: 22px; font-size: 18px; }
+html[data-layout="short"] .menu-btn.primary { grid-column: 1 / -1; font-size: 17px; }
+html[data-layout="short"] .fire-btn { font-size: 24px; padding: 12px 22px 10px; }
+
+/* ======================================================================= cards */
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-screen {
+  padding: calc(var(--sa-t) + 8px) calc(var(--sa-r) + 8px) calc(var(--sa-b) + 8px) calc(var(--sa-l) + 8px);
+  height: var(--vvh, 100dvh);
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .card {
+  width: 100%; max-height: 100%; padding: 16px 14px 12px; border-radius: 24px;
+}
+html[data-layout="phone"] .card { width: min(100%, 680px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card h2 { font-size: clamp(24px, 7vw, 30px); margin: 2px 48px 10px; line-height: 1.05; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card h3 { font-size: 14px; margin: 12px 0 6px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-close { top: 10px; right: 10px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .act.big { min-width: 0; width: 100%; font-size: 19px; padding: 12px 20px; }
+/* the primary button stays reachable at the bottom of a long card */
+:is(html[data-layout="phone"], html[data-layout="short"]) :is(.card-setup, .card-settings) > .dialog-buttons {
+  position: sticky; bottom: -12px; z-index: 2; margin: 10px -14px -12px; padding: 10px 14px calc(12px);
+  background: linear-gradient(rgba(255, 246, 229, 0), var(--cream) 14px);
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-setup > .dialog-buttons { flex-direction: column; align-items: stretch; gap: 2px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-setup > .dialog-buttons > * { flex: none; }
+
+/* setup: the opponent ladder as a list, teams as rows */
+:is(html[data-layout="phone"], html[data-layout="short"]) .tabs { display: flex; width: 100%; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .tab { flex: 1; font-size: 15px; padding: 8px 6px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .ladder { grid-template-columns: 1fr; gap: 7px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung {
+  grid-row: auto; grid-template-rows: auto auto; grid-template-columns: auto 1fr auto;
+  grid-template-areas: "p name spice" "p blurb blurb"; justify-items: start; align-items: center;
+  column-gap: 12px; row-gap: 2px; text-align: left; padding: 7px 12px 8px 10px; border-radius: 18px;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung-portrait { --d: 56px; grid-area: p; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung-name { grid-area: name; place-items: start; margin: 0; font-size: 16px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung .spice { grid-area: spice; justify-self: end; font-size: 12px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung small { grid-area: blurb; font-size: 14px; line-height: 1.25; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rung.on { transform: translateY(-2px); }
+html[data-layout="short"] .ladder { grid-template-columns: 1fr 1fr; }
+html[data-layout="short"] .ladder .rung:last-child { grid-column: 1 / -1; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .sides { grid-template-columns: 1fr; gap: 7px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .side { padding: 8px 12px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .side small { font-size: 14px; }
+html[data-layout="short"] .sides { grid-template-columns: repeat(3, 1fr); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .name-row { flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .name-in { width: min(100%, 240px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .two-names .name-row { justify-content: center; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .setup-summary, :is(html[data-layout="phone"], html[data-layout="short"]) .setup-note { font-size: 14px; }
+
+/* Condiments */
+:is(html[data-layout="phone"], html[data-layout="short"]) .settings-grid { columns: 1; }
+html[data-layout="short"] .settings-grid { columns: 2; column-gap: 12px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .set-group { padding: 2px 12px 8px; border-radius: 18px; margin-bottom: 10px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .set-row { gap: 10px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .set-label { font-size: 15px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .slider { flex: 1 1 auto; justify-content: flex-end; max-width: 210px; min-width: 120px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .slider input[type="range"] { width: 100%; min-width: 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .set-val { font-size: 14px; width: 44px; flex: none; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .set-note { font-size: 14px; }
+
+/* Rules of the Grill */
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-rules { height: calc(var(--vvh, 100dvh) - var(--sa-t) - var(--sa-b) - 16px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-scroll { flex: 1; padding: 0 2px 6px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-intro { font-size: 16px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-sec p { font-size: 15px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-pieces { grid-template-columns: 1fr; gap: 8px; }
+html[data-layout="short"] .rules-pieces { grid-template-columns: 1fr 1fr; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-piece p { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-piece small { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .rules-piece b { font-size: 16px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .credits { font-size: 13.5px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-rules > .dialog-buttons { margin-top: 8px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-rules > .dialog-buttons .act { width: 100%; }
+
+/* Meet the Dogs: the portrait on top, the bio scrolling under it, the line-up along the bottom */
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-meet {
+  width: 100%; height: calc(var(--vvh, 100dvh) - var(--sa-t) - var(--sa-b) - 16px); max-height: none; gap: 10px;
+  grid-template-columns: 1fr; grid-template-rows: minmax(150px, 36%) minmax(0, 1fr) auto;
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-meet > .card-close { top: 4px; right: 4px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-left { flex-direction: column; gap: 22px; min-height: 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-stage-frame { border-width: 9px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-stage-frame::before { font-size: 12.5px; bottom: -16px; padding: 4px 10px 3px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-hint { font-size: 14px; top: 6px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .team-toggle { flex-direction: row; justify-content: center; margin: 0; gap: 8px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .team-btn { font-size: 15px; padding: 6px 14px 6px 8px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-info { padding: 14px 16px 12px; border-radius: 24px; box-shadow: 0 5px 0 rgba(59, 36, 20, 0.45); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-info .meet-name { font-size: clamp(24px, 7.4vw, 32px); margin: 8px 0 4px; text-align: left; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-role { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-bio { font-size: 15.5px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-moves { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-moves h4 { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-moves p, :is(html[data-layout="phone"], html[data-layout="short"]) .meet-likes { font-size: 15px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-stats { grid-template-columns: repeat(3, minmax(0, auto)); gap: 6px 12px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .stat-label { font-size: 14px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meter i { width: 16px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-tabs {
+  flex-wrap: nowrap; gap: 3px; padding: 5px; min-width: 0; border-radius: 22px; justify-content: space-between; box-shadow: 0 5px 0 rgba(59, 36, 20, 0.45);
+}
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-tab { flex: 1 1 0; width: auto; min-width: 0; min-height: 52px; padding: 4px 0; border-width: 2px; justify-content: center; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-tab .portrait { width: min(40px, 100%); height: 40px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .card-meet { grid-template-columns: minmax(0, 1fr); padding: 0; border-radius: 0; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-tab .portrait.glyph { font-size: 28px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .meet-tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 640px) {
+  html[data-layout="phone"] .card-meet { width: min(100%, 720px); height: min(calc(var(--vvh, 100dvh) - var(--sa-t) - var(--sa-b) - 16px), 1000px); }
+  html[data-layout="phone"] .meet-tab-label { position: static; width: auto; height: auto; clip: auto; font-size: 14px; }
+  html[data-layout="phone"] .meet-tab .portrait { width: 52px; height: 52px; }
+}
+/* landscape: portrait left, bio right */
+html[data-layout="short"] .card-meet { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+html[data-layout="short"] .meet-tabs { grid-column: 1 / -1; }
+
+/* ======================================================================= fatal overlays */
+:is(html[data-layout="phone"], html[data-layout="short"]) .fatal { padding: calc(var(--sa-t) + 20px) calc(var(--sa-r) + 20px) calc(var(--sa-b) + 20px) calc(var(--sa-l) + 20px); }
+:is(html[data-layout="phone"], html[data-layout="short"]) .fatal .fatal-card { padding: 20px 20px; }
+:is(html[data-layout="phone"], html[data-layout="short"]) .fatal h1 { font-size: 30px; }
+
+/* team picks as rows (chip, then the label and note) */
+:is(html[data-layout="phone"], html[data-layout="short"]) .side { flex-direction: row; text-align: left; }
+html[data-layout="short"] .side { flex-direction: column; text-align: center; }
+/* the title's mute chip would sit over a card's close button */
+:is(html[data-layout="phone"], html[data-layout="short"]) .screen-layer:not([data-top="title"]) .title-mute { visibility: hidden; }
+
+/* touch tablets in the wide layout: the desktop's small print, a little bigger */
+html[data-input="touch"][data-layout="wide"] :is(.plate-team, .bag-title, .rung small, .side small, .set-note, .rules-piece small, .rules-piece p, .meet-role, .meet-moves h4, .stat-label, .mv-price, .credits, .meet-tab, .meet-hint, .receipt, .link-btn) { font-size: 14px; }
+html[data-input="touch"][data-layout="wide"] .rung .spice { font-size: 12px; }
+html[data-input="touch"][data-layout="wide"] .meet-stage-frame::before { font-size: 13px; }
+/* landscape rails are narrow: the score drops under the name */
+html[data-layout="short"] .bag-diff { grid-column: 2 / -1; grid-row: 3; white-space: normal; line-height: 1.15; }
+/* landscape setup: the start bar is one row, so the list keeps its height */
+html[data-layout="short"] .card-setup > .dialog-buttons { flex-direction: row; align-items: center; gap: 10px; padding-top: 8px; padding-bottom: 10px; }
+html[data-layout="short"] .card-setup > .dialog-buttons .act.big { flex: 1 1 auto; width: auto; padding: 9px 20px; }
+
+/* modals: the card screens' sticky bars (z-index) stay inside their layer, so a dialog dims them too */
+:is(html[data-layout="phone"], html[data-layout="short"]) .screen-layer { isolation: isolate; }
+/* "more below": a soft fade above the sticky start bar */
+:is(html[data-layout="phone"], html[data-layout="short"]) :is(.card-setup, .card-settings) > .dialog-buttons::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -26px; height: 26px; pointer-events: none;
+  background: linear-gradient(rgba(255, 246, 229, 0), rgba(255, 246, 229, 0.92));
+  transition: opacity 0.15s;
+}
+/* at the end there is nothing more below, and the fade would wash out the last field */
+:is(html[data-layout="phone"], html[data-layout="short"]) :is(.card-setup, .card-settings).at-end > .dialog-buttons::before { opacity: 0; }

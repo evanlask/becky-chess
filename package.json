@@ -1,0 +1,40 @@
+{
+  "name": "becky-chess",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Becky Chess — Wiener Takes All. A 3D hot-dog chess game shipped as a single offline HTML file.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:debug": "node build.mjs --debug",
+    "clean": "node tools/clean.mjs",
+    "verify": "node tools/verify-dist.mjs",
+    "e2e": "node build.mjs && node build.mjs --debug && node tools/e2e/run.mjs",
+    "e2e:full": "node build.mjs && node build.mjs --debug && node tools/e2e/run.mjs --full",
+    "watch": "node build.mjs --watch --dev",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:deep": "PERFT_DEEP=1 node --test \"test/**/*.test.js\"",
+    "calibrate": "node tools/calibrate.mjs",
+    "art": "npm run art:pieces && npm run art:board && npm run art:kitchen && node tools/glb-check.mjs",
+    "art:pieces": "blender -b --factory-startup --python art/blender/build_assets.py",
+    "art:board": "blender -b --factory-startup --python art/blender/block.py",
+    "art:kitchen": "blender -b --factory-startup --python art/blender/kitchen.py",
+    "art:preview": "blender -b --factory-startup --python art/blender/render_turnarounds.py",
+    "glb:check": "node tools/glb-check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "@fontsource/luckiest-guy": "5.3.1",
+    "@fontsource/pacifico": "5.3.1",
+    "esbuild": "0.28.2",
+    "fzstd": "0.1.1",
+    "three": "0.187.0"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

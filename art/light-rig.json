@@ -1,0 +1,17 @@
+{
+  "_doc": "Shared light rig. Blender bakes (kitchen AO and lighting, turnaround renders) and the runtime both read this, so baked shadows and live shadows agree. Directions point from the scene TOWARD the light, in three.js world space (+Y up, the Mustard player at +Z, files along +X). azimuthDeg: 0 = +Z, 90 = +X. elevationDeg: 0 = horizon, 90 = straight down.",
+  "key": {
+    "type": "directional",
+    "color": "#FFE2B8",
+    "intensity": 2.8,
+    "azimuthDeg": 70,
+    "elevationDeg": 55,
+    "shadow": { "bias": -0.0002, "normalBiasTexels": 1.5, "frustumHalfWidth": 6.2, "frustumHeight": 2.2 }
+  },
+  "fill": { "type": "hemisphere", "sky": "#FFF3E0", "ground": "#B07848", "intensity": 0.45 },
+  "rim": { "type": "directional", "color": "#CFE8FF", "intensity": 0.6, "azimuthDeg": 230, "elevationDeg": 35, "castShadow": false },
+  "environment": { "type": "room", "intensity": 0.7 },
+  "toneMapping": "neutral",
+  "exposure": 1.0,
+  "blender": { "sunAngleDeg": 4.0, "worldColor": "#F3E4CC", "worldStrength": 0.55, "filmTransparent": false }
+}
